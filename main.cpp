@@ -3,7 +3,6 @@
 #include <time.h>
 #include <string.h>
 #include <locale.h>
-#include <windows.h>
 #include "head.h"
 
 //using namespace std;
@@ -115,8 +114,6 @@ int main()
     int rangeB;
     int field;
 
-    SetConsoleOutputCP(CP_UTF8);  // вывод — в UTF-8
-    SetConsoleCP(CP_UTF8);
 
     setlocale(LC_ALL, "Russian");
     srand((unsigned)time(NULL));
@@ -168,12 +165,12 @@ int main()
 
     int tableIndex = 0;
 
-    /* --- Тестирование всех сортировок на всех типах данных --- */
+
     for (int s = 0; s < NUM_SORTS; s++)
     {
         for (int t = 0; t < NUM_TYPES; t++)
         {
-            /* Создание массива */
+
             int* arr = massCreate(n, rangeA, rangeB, types[t]);
             if (arr == NULL)
             {
@@ -181,26 +178,26 @@ int main()
                 return 1;
             }
 
-            /* Замер времени */
+
             clock_t start = clock();
             sortFuncs[s](arr, n);
             clock_t end = clock();
 
             double timeMs = (double)(end - start) * 1000.0 / CLOCKS_PER_SEC;
 
-            /* Заполнение информационной таблицы */
+
             strcpy(InfoTab[tableIndex].nameSort, sortNames[s]);
             InfoTab[tableIndex].type = types[t];
             InfoTab[tableIndex].size = n;
             InfoTab[tableIndex].time = timeMs;
             tableIndex++;
 
-            /* Освобождение памяти */
+
             free(arr);
         }
     }
 
-    /* --- Сортировка и вывод таблицы --- */
+
     SortInfoTab(InfoTab, oderIX, tableIndex, field);
     PrintInfoTable(InfoTab, oderIX, tableIndex);
 
